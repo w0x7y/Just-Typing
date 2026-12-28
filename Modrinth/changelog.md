@@ -1,6 +1,3 @@
-- Use several languages at once: tick every language you write in, and a word is correct if any of them knows it. Corrections and autocomplete come from all of them
-- Every language in the settings shows its flag
-- With nothing ticked you get Game language, and English (US) is used until one of your languages is installed
-- A language that can't be read falls back to English (US) instead of leaving spell check off
-- Accepting a suggestion or undoing in a book no longer pushes text past the last line of the page
-- A long run of text without spaces, like a pasted book page, no longer slows down every frame
+- Renamed the mod from Better Typing to Just Typing, updating the mod ID to `justtyping`, the command to `/justtyping` and the config directory to `config/justtyping/`
+- Updated the mod icon to the flat two-color Rime vector style
+- Repackaged all 11 downloadable language packs for `justtyping` under `languages-1.2.0`
