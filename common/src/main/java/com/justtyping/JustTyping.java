@@ -37,8 +37,8 @@ public class JustTyping implements ClientModInitializer {
 
 		checker = new SpellChecker(configDir.resolve("personal_dictionary.txt"), e -> LOGGER.error(e.getMessage(), e.getCause()));
 		Languages.init(configDir.resolve("dictionaries"));
-		if (FabricLoader.getInstance().isModLoaded("justconfig")) {
-			JustConfigHook.register();
+		if (!hasJustConfig()) {
+			settings.enabled = true;
 		}
 
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
@@ -61,6 +61,20 @@ public class JustTyping implements ClientModInitializer {
 				Screens.open(client, SettingsScreen.create(null));
 			}
 		});
+	}
+
+	/** Lists the settings in Just Config's menu. Returns false when it isn't installed. */
+	private static boolean hasJustConfig() {
+		if (!FabricLoader.getInstance().isModLoaded("justconfig")) {
+			return false;
+		}
+		try {
+			JustConfigHook.register();
+			return true;
+		} catch (LinkageError e) {
+			LOGGER.warn("Just Config is a version this one doesn't know, so its menu has no page for Just Typing", e);
+			return false;
+		}
 	}
 
 	public static void saveSettings() {

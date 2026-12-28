@@ -73,6 +73,9 @@ Open them with `/justtyping`, or the config button in Mod Menu.
 - Tick the languages you write in, each shown with its flag.
 - See and remove the words in your personal dictionary.
 
+With the optional Just Config mod, all of this is also in one menu with the other Just mods. Press Right Shift
+to open it. A click on the mod's name there turns it off or on.
+
 ## Coming later
 
 - Polish, Turkish, Czech and Ukrainian. They have millions of word forms, so they need a more compact word

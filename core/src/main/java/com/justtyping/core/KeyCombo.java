@@ -42,6 +42,17 @@ public record KeyCombo(String key, boolean ctrl, boolean shift, boolean alt) {
 		return new KeyCombo(key, ctrl, shift, alt);
 	}
 
+	/** Whether these keys can be a shortcut. A letter or digit alone can't, because the player could no longer type it. */
+	public static boolean isShortcut(String text) {
+		KeyCombo keys;
+		try {
+			keys = parse(text);
+		} catch (IllegalArgumentException e) {
+			return false;
+		}
+		return SHORTCUT_KEYS.contains(keys.key) && (keys.key.length() > 1 || keys.ctrl || keys.alt);
+	}
+
 	@Override
 	public String toString() {
 		StringBuilder text = new StringBuilder();

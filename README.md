@@ -57,7 +57,7 @@ open them with `/justtyping`, or the config button in mod menu
 - tick the languages you write in, each shown with its flag
 - see and remove the words in your personal dictionary
 
-with just config installed, right shift opens one menu for all the just mods, and everything above is in it too
+with just config installed, an optional mod, right shift opens one menu for all the just mods. everything above is in it too, and a click on the mod's name there turns all of it off or on
 
 they're saved to `config/justtyping/settings.properties` and `config/justtyping/personal_dictionary.txt`
 
@@ -67,7 +67,7 @@ they're saved to `config/justtyping/settings.properties` and `config/justtyping/
 
 **[building](./versions)**
 
-gradle runs on java 25, the 1.21.11 jar targets java 21. run `./gradlew publishToMavenLocal` in the just config repo first, the build needs its jars
+gradle runs on java 25, the 1.21.11 jar targets java 21
 
 ```sh
 ./gradlew build                     # every version, jars in versions/<mc>/build/libs/
@@ -87,6 +87,7 @@ the in-game test checks the text after every step (38 checks, plus that every sh
 |---|---|
 | `core/` | plain java, no minecraft. `TypingSession` is the way in: one per screen, it takes keys and characters and says what to draw. behind it are the spell checker, autocomplete and undo history. `OverlayLayout` works out where squiggles and the list go, `DictionarySelection` decides which languages to load, and `LanguagePacks` downloads and checks them |
 | `common/` | minecraft code every version shares: screen hooks, drawing, item and mob names, the settings screen, switching languages. `field/` adapts each kind of text field (text box, sign line, book page) |
+| `common/src/justConfigApi/` | signatures of the two just config classes the mod calls, without their code. the build compiles against them and leaves them out of the jar |
 | `common/src/gametest/` | the in-game test |
 | `variants/` | code for groups of versions that share an api: how screens draw, which key codes there are, small 26.2 changes |
 | `versions/<mc>/` | one gradle project per version. its `gradle.properties` picks minecraft, fabric api, yacl, mod menu and which variants to use |

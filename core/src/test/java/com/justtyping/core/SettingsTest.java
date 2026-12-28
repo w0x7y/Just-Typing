@@ -19,12 +19,14 @@ class SettingsTest {
 	void savedSettingsLoadBack() throws IOException {
 		Path file = tmp.resolve("settings.properties");
 		Settings settings = new Settings();
+		settings.enabled = false;
 		settings.autocomplete = false;
 		settings.undoKey = KeyCombo.parse("alt+u");
 		settings.languages = List.of("en_gb", "en_us");
 		settings.save(file);
 
 		Settings loaded = Settings.load(file);
+		assertFalse(loaded.enabled);
 		assertFalse(loaded.autocomplete);
 		assertTrue(loaded.spellCheck);
 		assertEquals(KeyCombo.parse("alt+u"), loaded.undoKey);
@@ -67,6 +69,16 @@ class SettingsTest {
 			settings.redoAltKey = new KeyCombo(key, true, false, true);
 			settings.save(file);
 			assertEquals(settings.redoAltKey, Settings.load(file).redoAltKey, key);
+		}
+	}
+
+	@Test
+	void onlyKeysNobodyTypesAreShortcuts() {
+		for (String text : List.of("ctrl+z", "alt+7", "f5", "shift+delete")) {
+			assertTrue(KeyCombo.isShortcut(text), text);
+		}
+		for (String text : List.of("z", "shift+z", "ctrl+", "ctrl+tab", "ctrl+wrong", "")) {
+			assertFalse(KeyCombo.isShortcut(text), text);
 		}
 	}
 

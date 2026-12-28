@@ -13,6 +13,8 @@ import java.util.Properties;
 
 /** Player settings, stored as a properties file. Unknown or broken values fall back to defaults. */
 public final class Settings {
+	/** Turned off only in Just Config's menu, so without it the mod is always on. The other choices stay as they are. */
+	public boolean enabled = true;
 	public boolean spellCheck = true;
 	public boolean autocomplete = true;
 	public boolean undoRedo = true;
@@ -32,6 +34,7 @@ public final class Settings {
 		try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
 			props.load(reader);
 		}
+		settings.enabled = bool(props, "enabled", settings.enabled);
 		settings.spellCheck = bool(props, "spell_check", settings.spellCheck);
 		settings.autocomplete = bool(props, "autocomplete", settings.autocomplete);
 		settings.undoRedo = bool(props, "undo_redo", settings.undoRedo);
@@ -47,6 +50,7 @@ public final class Settings {
 
 	public void save(Path file) throws IOException {
 		Properties props = new Properties();
+		props.setProperty("enabled", Boolean.toString(enabled));
 		props.setProperty("spell_check", Boolean.toString(spellCheck));
 		props.setProperty("autocomplete", Boolean.toString(autocomplete));
 		props.setProperty("undo_redo", Boolean.toString(undoRedo));

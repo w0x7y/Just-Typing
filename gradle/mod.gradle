@@ -31,12 +31,6 @@ repositories {
 			includeGroup 'org.quiltmc.parsers'
 		}
 	}
-	// Run ./gradlew publishToMavenLocal in ../Just-Config first.
-	mavenLocal {
-		content {
-			includeGroup 'com.justconfig'
-		}
-	}
 }
 
 sourceSets {
@@ -53,10 +47,6 @@ sourceSets {
 }
 
 dependencies {
-	// Only to compile against. Players install it separately, if they want it.
-	add(remap ? 'modCompileOnly' : 'compileOnly', "com.justconfig:just-config:${project.just_config_version}+${project.name}") {
-		transitive = false
-	}
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	if (remap) {
 		mappings loom.officialMojangMappings()
@@ -75,6 +65,16 @@ dependencies {
 		compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 		localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
 	}
+}
+
+// The parts of Just Config's API this mod calls, without their code. They're compiled against and never packaged,
+// so a build needs no Just Config. The real mod brings its own when it's installed.
+sourceSets {
+	justConfigApi {
+		java.srcDirs = [rootProject.file('common/src/justConfigApi/java')]
+		compileClasspath += configurations.compileClasspath
+	}
+	main.compileClasspath += justConfigApi.output
 }
 
 // In-game tests: ./gradlew :<mc>:runClientGameTest (opens a game window, screenshots go to build/run/clientGameTest).

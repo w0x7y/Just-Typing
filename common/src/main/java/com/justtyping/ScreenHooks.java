@@ -37,10 +37,15 @@ public final class ScreenHooks {
 		VersionBridge.registerScreen(screen);
 	}
 
+	/** Null while the mod is turned off. */
+	private static TypingSession session(Screen screen) {
+		return JustTyping.settings().enabled ? ((TypingScreen) screen).justtyping$session() : null;
+	}
+
 	/** Returns true when the key was used and must not reach the screen. */
 	public static boolean onKey(Screen screen, KeyEvent event) {
 		ScreenFields fields = ScreenFields.find(screen);
-		TypingSession session = ((TypingScreen) screen).justtyping$session();
+		TypingSession session = session(screen);
 		if (fields == null || session == null) {
 			return false;
 		}
@@ -54,7 +59,7 @@ public final class ScreenHooks {
 	/** Returns true when the character was used and must not be typed. */
 	public static boolean onChar(Screen screen, int codepoint) {
 		ScreenFields fields = ScreenFields.find(screen);
-		TypingSession session = ((TypingScreen) screen).justtyping$session();
+		TypingSession session = session(screen);
 		if (fields == null || session == null) {
 			return false;
 		}
@@ -64,7 +69,7 @@ public final class ScreenHooks {
 	/** Draws red squiggles under misspelled words and the suggestion popup, where {@link OverlayLayout} puts them. */
 	public static void render(Screen screen, Canvas canvas) {
 		ScreenFields fields = ScreenFields.find(screen);
-		TypingSession session = ((TypingScreen) screen).justtyping$session();
+		TypingSession session = session(screen);
 		if (fields == null || session == null) {
 			return;
 		}

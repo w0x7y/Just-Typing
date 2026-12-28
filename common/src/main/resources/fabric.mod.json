@@ -29,5 +29,8 @@
 		"java": ">=${java_version}",
 		"fabric-api": "*",
 		"yet_another_config_lib_v3": ">=${yacl_min_version}"
+	},
+	"suggests": {
+		"justconfig": "*"
 	}
 }

@@ -27,6 +27,8 @@ final class JustConfigHook {
 				Languages.choose();
 				JustTyping.saveSettings();
 			})
+			.category(KEY + "category")
+			.onOff(() -> settings.enabled, on -> settings.enabled = on)
 			.toggle(KEY + "spell_check", defaults.spellCheck, () -> settings.spellCheck, on -> settings.spellCheck = on)
 			.toggle(KEY + "autocomplete", defaults.autocomplete, () -> settings.autocomplete, on -> settings.autocomplete = on)
 			.words(KEY + "personal_dictionary", JustTyping.checker()::personalWords, JustTyping.checker()::setPersonalWords)
@@ -39,7 +41,7 @@ final class JustConfigHook {
 		for (String code : SettingsScreen.languageChoices(settings)) {
 			page.toggle(KEY + "languages", code.equals(DictionarySelection.GAME_LANGUAGE), () -> settings.languages.contains(code),
 					on -> SettingsScreen.useLanguage(settings, code, on))
-				.name(Component.empty().append(Languages.flag(code)).append(" ").append(Languages.label(code)))
+				.name(code, Component.empty().append(Languages.flag(code)).append(" ").append(Languages.label(code)))
 				.about(() -> {
 					Component download = Languages.download(code);
 					return download == null ? Component.empty() : download;
@@ -48,18 +50,21 @@ final class JustConfigHook {
 	}
 
 	private static void shortcut(Page page, String name, KeyCombo fallback, Supplier<KeyCombo> get, Consumer<KeyCombo> set) {
-		page.shortcut(KEY + "shortcut." + name, JustConfigHook::label, JustConfigHook::read, fallback, get, set)
+		page.shortcut(KEY + "shortcut." + name, JustConfigHook::label, JustConfigHook::read, fallback.toString(), () -> get.get().toString(), text -> {
+				if (KeyCombo.isShortcut(text)) {
+					set.accept(KeyCombo.parse(text));
+				}
+			})
 			.locked(() -> JustTyping.settings().undoRedo ? null : Component.translatable(KEY + "undo_redo.first"));
 	}
 
-	private static KeyCombo read(KeyEvent event) {
-		KeyCombo pressed = ScreenHooks.combo(event);
-		// A letter or digit alone would stop the player from typing it.
-		boolean typed = pressed.key().length() == 1 && !pressed.ctrl() && !pressed.alt();
-		return typed || !KeyCombo.SHORTCUT_KEYS.contains(pressed.key()) ? null : pressed;
+	private static String read(KeyEvent event) {
+		String pressed = ScreenHooks.combo(event).toString();
+		return KeyCombo.isShortcut(pressed) ? pressed : null;
 	}
 
-	private static Component label(KeyCombo keys) {
+	private static Component label(String shortcut) {
+		KeyCombo keys = KeyCombo.parse(shortcut);
 		MutableComponent text = Component.empty();
 		if (keys.ctrl()) {
 			text.append(Component.translatable(KEY + "shortcut.ctrl")).append("+");
@@ -70,7 +75,8 @@ final class JustConfigHook {
 		if (keys.alt()) {
 			text.append(Component.translatable(KEY + "shortcut.alt")).append("+");
 		}
-		return text.append(keys.key().length() == 1 ? Component.literal(keys.key().toUpperCase(Locale.ROOT))
+		// Someone who edits the file can write a key that does not exist.
+		return text.append(keys.key().length() == 1 || !KeyCombo.SHORTCUT_KEYS.contains(keys.key()) ? Component.literal(keys.key().toUpperCase(Locale.ROOT))
 			: InputConstants.getKey(ScreenHooks.KEY_PREFIX + keys.key()).getDisplayName());
 	}
 }

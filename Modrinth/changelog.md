@@ -1,3 +1,3 @@
-- Renamed the mod from Better Typing to Just Typing, updating the mod ID to `justtyping`, the command to `/justtyping` and the config directory to `config/justtyping/`
-- Updated the mod icon to the flat two-color Rime vector style
-- Repackaged all 11 downloadable language packs for `justtyping` under `languages-1.2.0`
+- Works with Just Config, a new optional mod with one menu for all the Just mods. Every setting is in it, including languages, shortcuts and your personal dictionary
+- A click on the mod's name in that menu turns spell check, autocomplete and undo off or on together
+- Without Just Config nothing changes, and your settings carry over
