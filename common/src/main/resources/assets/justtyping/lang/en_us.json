@@ -31,5 +31,13 @@
 	"justtyping.toast.downloaded": "Downloaded %s",
 	"justtyping.toast.download_failed": "Couldn't download %s",
 	"justtyping.settings.personal_dictionary": "Personal dictionary",
-	"justtyping.settings.personal_dictionary.description": "Words that are never underlined. \"Add to dictionary\" in the spelling list puts words here."
+	"justtyping.settings.personal_dictionary.description": "Words that are never underlined. \"Add to dictionary\" in the spelling list puts words here.",
+	"justtyping.settings.spell_check.about": "Press Tab on a red word for suggestions",
+	"justtyping.settings.autocomplete.about": "Tab picks a word and Space takes it",
+	"justtyping.settings.personal_dictionary.about": "Words that are never underlined",
+	"justtyping.settings.undo_redo.about": "In every text field",
+	"justtyping.settings.undo_redo.first": "Needs Undo and redo",
+	"justtyping.settings.shortcut.undo.about": "Undoes the last word or change",
+	"justtyping.settings.shortcut.redo.about": "Brings back what undo took away",
+	"justtyping.settings.shortcut.redo_alt.about": "Also redoes"
 }

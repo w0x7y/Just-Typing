@@ -22,7 +22,7 @@ public final class ScreenHooks {
 	private static final int POPUP_BACKGROUND = 0xD0000000;
 	private static final int TEXT = 0xFFAAAAAA;
 	private static final int TEXT_HIGHLIGHT = 0xFFFFFF00;
-	private static final String KEY_PREFIX = "key.keyboard.";
+	static final String KEY_PREFIX = "key.keyboard.";
 
 	private ScreenHooks() {
 	}
@@ -44,8 +44,11 @@ public final class ScreenHooks {
 		if (fields == null || session == null) {
 			return false;
 		}
-		KeyCombo pressed = new KeyCombo(keyName(event), event.hasControlDownWithQuirk(), event.hasShiftDown(), event.hasAltDown());
-		return session.onKey(fields.focused(), pressed, System.currentTimeMillis());
+		return session.onKey(fields.focused(), combo(event), System.currentTimeMillis());
+	}
+
+	static KeyCombo combo(KeyEvent event) {
+		return new KeyCombo(keyName(event), event.hasControlDownWithQuirk(), event.hasShiftDown(), event.hasAltDown());
 	}
 
 	/** Returns true when the character was used and must not be typed. */

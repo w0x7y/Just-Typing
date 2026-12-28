@@ -31,6 +31,12 @@ repositories {
 			includeGroup 'org.quiltmc.parsers'
 		}
 	}
+	// Run ./gradlew publishToMavenLocal in ../Just-Config first.
+	mavenLocal {
+		content {
+			includeGroup 'com.justconfig'
+		}
+	}
 }
 
 sourceSets {
@@ -47,6 +53,10 @@ sourceSets {
 }
 
 dependencies {
+	// Only to compile against. Players install it separately, if they want it.
+	add(remap ? 'modCompileOnly' : 'compileOnly', "com.justconfig:just-config:${project.just_config_version}+${project.name}") {
+		transitive = false
+	}
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	if (remap) {
 		mappings loom.officialMojangMappings()

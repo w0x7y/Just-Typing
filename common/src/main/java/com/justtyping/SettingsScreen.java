@@ -105,6 +105,22 @@ public final class SettingsScreen {
 	 * a language that isn't installed downloads it.
 	 */
 	private static OptionGroup languages(Settings settings) {
+		OptionGroup.Builder group = OptionGroup.createBuilder()
+			.name(text("languages"))
+			.description(OptionDescription.of(text("languages.description")));
+		for (String code : languageChoices(settings)) {
+			group.option(Option.<Boolean>createBuilder()
+				.name(Languages.name(code))
+				.description(OptionDescription.of(text("languages.description")))
+				.binding(code.equals(DictionarySelection.GAME_LANGUAGE), () -> settings.languages.contains(code), on -> useLanguage(settings, code, on))
+				// Worked out as it's drawn, so a finished download stops saying "download".
+				.controller(option -> BooleanControllerBuilder.create(option).formatValue(on -> Languages.status(code, on)))
+				.build());
+		}
+		return group.build();
+	}
+
+	static List<String> languageChoices(Settings settings) {
 		List<String> choices = new ArrayList<>();
 		choices.add(DictionarySelection.GAME_LANGUAGE);
 		for (LanguagePacks.Language language : Languages.packs().languages()) {
@@ -116,24 +132,14 @@ public final class SettingsScreen {
 				choices.add(code);
 			}
 		}
-		OptionGroup.Builder group = OptionGroup.createBuilder()
-			.name(text("languages"))
-			.description(OptionDescription.of(text("languages.description")));
-		for (String code : choices) {
-			group.option(Option.<Boolean>createBuilder()
-				.name(Languages.name(code))
-				.description(OptionDescription.of(text("languages.description")))
-				.binding(code.equals(DictionarySelection.GAME_LANGUAGE), () -> settings.languages.contains(code), on -> {
-					settings.languages.remove(code);
-					if (on) {
-						settings.languages.add(code);
-					}
-				})
-				// Worked out as it's drawn, so a finished download stops saying "download".
-				.controller(option -> BooleanControllerBuilder.create(option).formatValue(on -> Languages.status(code, on)))
-				.build());
+		return choices;
+	}
+
+	static void useLanguage(Settings settings, String code, boolean on) {
+		settings.languages.remove(code);
+		if (on) {
+			settings.languages.add(code);
 		}
-		return group.build();
 	}
 
 	/** The personal dictionary as an editable list. Saving replaces its words with the list. */

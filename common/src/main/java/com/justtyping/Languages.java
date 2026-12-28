@@ -18,6 +18,7 @@ import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -81,27 +82,38 @@ final class Languages {
 	 * character rather than a sprite, because YACL draws option names from their plain text.
 	 */
 	static Component name(String code) {
-		if (code.equals(DictionarySelection.GAME_LANGUAGE)) {
-			return Component.literal(Character.toString(GLOBE) + " ")
-				.append(Component.translatable("justtyping.settings.language.game"))
-				.withStyle(style -> style.withFont(FLAGS));
-		}
+		return flag(code).append(" ").append(label(code));
+	}
+
+	/** Its flag alone. Text added to it is in the flags' font too. */
+	static MutableComponent flag(String code) {
 		LanguagePacks.Language language = packs.language(code);
-		if (language == null) {
-			return Component.literal(code);
-		}
-		return Component.literal(language.flag() + " " + language.name()).withStyle(style -> style.withFont(FLAGS));
+		String flag = code.equals(DictionarySelection.GAME_LANGUAGE) ? Character.toString(GLOBE) : language == null ? "" : language.flag();
+		return Component.literal(flag).withStyle(style -> style.withFont(FLAGS));
+	}
+
+	/** Its name alone. */
+	static Component label(String code) {
+		LanguagePacks.Language language = packs.language(code);
+		return code.equals(DictionarySelection.GAME_LANGUAGE) ? Component.translatable("justtyping.settings.language.game")
+			: Component.literal(language == null ? code : language.name());
 	}
 
 	/** Whether a choice is on, and for a ticked pack how its download stands. */
 	static Component status(String code, boolean on) {
+		Component download = on ? download(code) : null;
+		return download == null ? CommonComponents.optionStatus(on) : download;
+	}
+
+	/** How a pack's download stands, or null when there is nothing to download. */
+	static Component download(String code) {
 		LanguagePacks.Language language = packs.language(code);
-		if (!on || language == null || language.pack() == null) {
-			return CommonComponents.optionStatus(on);
+		if (language == null || language.pack() == null) {
+			return null;
 		}
 		String megabytes = String.format(Locale.ROOT, "%.1f", language.pack().size() / 1_000_000.0);
 		return switch (selection.status(code)) {
-			case INSTALLED -> CommonComponents.optionStatus(true);
+			case INSTALLED -> null;
 			case DOWNLOADING -> Component.translatable("justtyping.settings.language.downloading");
 			case FAILED -> Component.translatable("justtyping.settings.language.failed", megabytes);
 			case NOT_INSTALLED -> Component.translatable("justtyping.settings.language.download", megabytes);

@@ -57,6 +57,8 @@ open them with `/justtyping`, or the config button in mod menu
 - tick the languages you write in, each shown with its flag
 - see and remove the words in your personal dictionary
 
+with just config installed, right shift opens one menu for all the just mods, and everything above is in it too
+
 they're saved to `config/justtyping/settings.properties` and `config/justtyping/personal_dictionary.txt`
 
 **not there yet**
@@ -65,7 +67,7 @@ they're saved to `config/justtyping/settings.properties` and `config/justtyping/
 
 **[building](./versions)**
 
-gradle runs on java 25, the 1.21.11 jar targets java 21
+gradle runs on java 25, the 1.21.11 jar targets java 21. run `./gradlew publishToMavenLocal` in the just config repo first, the build needs its jars
 
 ```sh
 ./gradlew build                     # every version, jars in versions/<mc>/build/libs/

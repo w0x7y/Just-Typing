@@ -37,6 +37,9 @@ public class JustTyping implements ClientModInitializer {
 
 		checker = new SpellChecker(configDir.resolve("personal_dictionary.txt"), e -> LOGGER.error(e.getMessage(), e.getCause()));
 		Languages.init(configDir.resolve("dictionaries"));
+		if (FabricLoader.getInstance().isModLoaded("justconfig")) {
+			JustConfigHook.register();
+		}
 
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			// The game's language can only change between screens. Nothing is flagged until a dictionary has loaded.
