@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"package": "com.justtyping.mixin",
+	"compatibilityLevel": "JAVA_${java_version}",
+	"client": [
+		"AnvilScreenAccessor",
+		"BookEditScreenAccessor",
+		"BookSignScreenAccessor",
+		"ChatScreenAccessor",
+		"EditBoxAccessor",
+		"MultiLineEditBoxAccessor",
+		"MultilineTextFieldAccessor",
+		"ScreenSessionMixin",
+		"SignEditScreenAccessor",
+		"TextAreaWidgetInvoker"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

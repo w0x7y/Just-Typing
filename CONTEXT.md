@@ -1,4 +1,4 @@
-# Better Typing: domain terms
+# Just Typing: domain terms
 
 **Field**: one editable piece of text on screen: a text box (chat, anvil rename, book title), one line of a sign, or one page of a book. Each field has a key that stays the same while it exists; a book reuses one text box for every page, so its pages are separate fields. Chat, anvil and book title screens build a new text box whenever they resize, so those fields keep a key of their own across it.
 

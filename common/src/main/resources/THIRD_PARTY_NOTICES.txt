@@ -1,8 +1,8 @@
-Better Typing - third-party notices
+Just Typing - third-party notices
 ===================================
 
 The English dictionaries bundled with this mod
-(assets/bettertyping/dictionaries/en_us.txt and en_gb.txt) are built from the
+(assets/justtyping/dictionaries/en_us.txt and en_gb.txt) are built from the
 two sources below. The word lists themselves come from source 1; source 2 is
 only used to sort the words from most to least common. No word counts are
 included.

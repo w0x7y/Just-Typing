@@ -1,0 +1,16 @@
+# Languages Just Typing can use, one per line, tab-separated: code, name, the other game languages it's
+# used for, and for a downloadable language pack its size in bytes, SHA-512 and URL on the GitHub release.
+# Packs are built by tools/build_language_packs.py; a downloaded pack is only kept if it matches here.
+en_us	English (US)	en_ca en_pt en_ud enp enws
+en_gb	English (UK)	en_au en_nz
+ar_sa	العربية		858363	f0580aafffb6187bedc53c2b5adf7be71368d592d02bd24c6e5c47b3b4c70490af1146f96b87302241ca721312e6cb45260539b9352dad734dca85a31bd82b4d	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-ar_sa-1.2.0.jar
+de_de	Deutsch	de_at de_ch	1092161	44db024f50393c3a588b5a94f0e3133226ada956f7d45b9707aeb9a1e4a35378efc73851e2ddf2224db83e774960a435508f3f3fa7e95d90138bb4d962c99968	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-de_de-1.2.0.jar
+es_es	Español	es_ar es_cl es_ec es_mx es_uy es_ve	643903	64a47d78e6db975e0daa1380dd12128f6406018025f976caed1389c069ced5d1b614a2db4f2600153a79caae32276e6145db432f824b05780c7877079ec79ccf	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-es_es-1.2.0.jar
+fr_fr	Français	fr_ca	601921	77118dbbc893de0d1f06abfa60f46f029342be55b631b9be10c731d8d3d1a737743e05910f38e63df152daaeb1848f138b28aebcd5f2d891f366fe676cee51c2	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-fr_fr-1.2.0.jar
+he_il	עברית		843688	80246d8a644a6678e3c6a580799f3a6302ac93011a5ea8a02946efa215e62a695ccd001b8111e630256b8eceee4083b34ab995feeaaf280459970b1e41dc9a3c	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-he_il-1.2.0.jar
+it_it	Italiano		765558	c551ad163c69503a3e22d960ac081059ad269c3721be47262611fc3eb695ac16a327db4fce7aa52c620af84c3bf2165fe4c5de52be1b235c6edb36f9833e48d5	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-it_it-1.2.0.jar
+nl_nl	Nederlands	nl_be	987565	9bb1246ffe84fbd88a6baf5d73c21e9fd0fbaafbc4c06aff53c599c0c5d540f18987dc30b9a49332a0395807ed4f57e16057d586c02aa4bb4818387e33f69831	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-nl_nl-1.2.0.jar
+pt_br	Português (Brasil)		627679	1bdf528dca24af16f7439bb04c785b99b9a59d50bb04c9e83c21ffc9e9f78d24917c71eac7720790aa7f46bb4dd4eced3463bf410f52b70fa6c3e2ca801a84e8	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-pt_br-1.2.0.jar
+pt_pt	Português (Portugal)		436699	b37dec9f881a0e788a9955c9ccc95e1941bb587a70759d61b01288a551a34b9a465d022c81941e80566b4cc1eb79e80b29c9ff77ca9801ae462344238bf02bde	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-pt_pt-1.2.0.jar
+ru_ru	Русский		1108416	58a33fb3ca70f8c2bdf84e67d059d486bced417794e68e7add65defeec22960aa604a73b21355fefe5dce04fc7099306149ad5958bb70a01a4102ad6ab42c7e0	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-ru_ru-1.2.0.jar
+sv_se	Svenska		1037489	572cc1c33ba1e3267d980ab5be2752f4d05702da37e49237e0286cacfb13e08f2d636b04572b7aa00fdccab9c1cab21fdff1b472411cbf67e384311d100fba4f	https://github.com/w0x7y/Just-Typing/releases/download/languages-1.2.0/justtyping-sv_se-1.2.0.jar

@@ -1,4 +1,4 @@
-**Better Typing**
+**Just Typing**
 
 spell check, autocomplete and ctrl+z for minecraft
 
@@ -40,7 +40,7 @@ on a sign, when the list would cover a line you wrote, it goes below the word or
 
 english with american or british spelling comes with the mod. german, spanish, french, italian, dutch, portuguese (brazil and portugal), swedish, russian, hebrew and arabic are a download each, about 1 mb
 
-tick the ones you write in and press save. a word is correct if any of them knows it, and suggestions and autocomplete come from all of them. a language that isn't installed yet is downloaded from [this repo's releases](https://github.com/w0x7y/Better-Typing/releases/tag/languages-1.1.0), and the mod only keeps it if its sha-512 matches the one written into the mod. it's saved to `config/bettertyping/dictionaries/`, and if a download fails, `logs/latest.log` says why. a pack can also go in the mods folder like any mod, for modpacks or playing offline. nothing is downloaded unless you tick a language. a ticked language whose pack changes with a mod update is downloaded again by itself, and a failed download is tried again when you open the settings or restart
+tick the ones you write in and press save. a word is correct if any of them knows it, and suggestions and autocomplete come from all of them. a language that isn't installed yet is downloaded from [this repo's releases](https://github.com/w0x7y/Just-Typing/releases/tag/languages-1.2.0), and the mod only keeps it if its sha-512 matches the one written into the mod. it's saved to `config/justtyping/dictionaries/`, and if a download fails, `logs/latest.log` says why. a pack can also go in the mods folder like any mod, for modpacks or playing offline. nothing is downloaded unless you tick a language. a ticked language whose pack changes with a mod update is downloaded again by itself, and a failed download is tried again when you open the settings or restart
 
 the default, game language, uses the game's language when it's installed, and is what you get with nothing ticked. when none of the ticked languages is installed, american english is used
 
@@ -50,14 +50,14 @@ every language knows its chat words (hallo, mdr, kkk, סבבה, يلا), plus ga
 
 <img width="560" alt="the settings screen" src="assets/settings.png" />
 
-open them with `/bettertyping`, or the config button in mod menu
+open them with `/justtyping`, or the config button in mod menu
 
 - turn spell check, autocomplete and undo/redo on or off
 - change the three shortcuts: tick ctrl, shift and alt and pick a key
 - tick the languages you write in, each shown with its flag
 - see and remove the words in your personal dictionary
 
-they're saved to `config/bettertyping/settings.properties` and `config/bettertyping/personal_dictionary.txt`
+they're saved to `config/justtyping/settings.properties` and `config/justtyping/personal_dictionary.txt`
 
 **not there yet**
 
@@ -96,7 +96,7 @@ the words used in the code are in [CONTEXT.md](CONTEXT.md)
 
 **[the english word lists](./tools/build_dictionary.py)**
 
-`en_us.txt` (109,902 words) and `en_gb.txt` (109,550) in `common/src/main/resources/assets/bettertyping/dictionaries/`, one word per line, most common first
+`en_us.txt` (109,902 words) and `en_gb.txt` (109,550) in `common/src/main/resources/assets/justtyping/dictionaries/`, one word per line, most common first
 
 - which words are correct: the [english speller database](https://github.com/en-wl/wordlist) (scowl), release `rel-2026.02.25`, size 60, american or british. the same source as the libreoffice and hunspell english dictionaries
 - the order: google books counts from [gwordlist](https://github.com/hackerb9/gwordlist). words without a count go last
@@ -113,7 +113,7 @@ git clone --depth 1 --branch rel-2026.02.25 https://github.com/en-wl/wordlist.gi
 curl -LO https://raw.githubusercontent.com/hackerb9/gwordlist/master/frequency-alpha-alldicts.txt
 python3 tools/build_dictionary.py --esdb-lists wl-35.txt wl-40.txt wl-50.txt wl-60.txt \
   --frequency frequency-alpha-alldicts.txt --max-size 60 \
-  --out common/src/main/resources/assets/bettertyping/dictionaries/en_us.txt
+  --out common/src/main/resources/assets/justtyping/dictionaries/en_us.txt
 ```
 
 for `en_gb.txt`, generate the lists with `B` instead of `A`
@@ -143,7 +143,7 @@ the packs are **gpl-3.0**, because wordfreq's data is cc by-sa 4.0, and hebrew i
 
 how german, dutch and swedish join words is in `<code>.rules.txt` next to the english lists: the letters allowed between parts (arbeit**s**zimmer), endings a part can drop (wasch(en)maschine), and how many of the most common words can't be parts, so `ichbin` stays misspelled
 
-`tools/language_packs.json` pins the libreoffice commit, every source file's sha-256 and the wordfreq version. `common/src/main/resources/assets/bettertyping/languages.txt` pins each pack's size, sha-512 and download url
+`tools/language_packs.json` pins the libreoffice commit, every source file's sha-256 and the wordfreq version. `common/src/main/resources/assets/justtyping/languages.txt` pins each pack's size, sha-512 and download url
 
 <details>
 <summary>rebuilding and publishing them</summary>

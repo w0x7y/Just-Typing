@@ -1,4 +1,4 @@
-# Better Typing
+# Just Typing
 
 Spell check, autocomplete and Ctrl+Z for Minecraft, in one language or several at once. A client-side
 Fabric mod that works in chat, anvil renaming, signs and books, and draws its suggestions the way vanilla
@@ -49,7 +49,7 @@ Portuguese (Brazil and Portugal), Swedish, Russian, Hebrew and Arabic are a down
 
 Tick the ones you write in and press Save. A word is correct if any of them knows it, and suggestions and
 autocomplete come from all of them. Only a ticked language that isn't installed makes the mod connect to the
-internet: it downloads the language from the mod's [GitHub releases](https://github.com/w0x7y/Better-Typing/releases/tag/languages-1.1.0)
+internet: it downloads the language from the mod's [GitHub releases](https://github.com/w0x7y/Just-Typing/releases/tag/languages-1.2.0)
 and keeps it only if its SHA-512 matches the one written into the mod. A language you ticked is downloaded
 again by itself when a mod update brings a new version of it, and a failed download is tried again when
 you open the settings or restart. You can also put a language's jar in the mods folder like any mod, for a
@@ -66,7 +66,7 @@ names count as correct in the game's language, modded ones too. Player names don
 
 ![The settings screen](gallery:Settings)
 
-Open them with `/bettertyping`, or the config button in Mod Menu.
+Open them with `/justtyping`, or the config button in Mod Menu.
 
 - Turn spell check, autocomplete and undo/redo on or off.
 - Change the three shortcuts: tick Ctrl, Shift and Alt and pick a key.

@@ -1,5 +1,5 @@
 {
-  "pack_version": "1.1.0",
+  "pack_version": "1.2.0",
   "max_words": 200000,
   "wordfreq_version": "3.1.1",
   "spylls_version": "0.1.7",

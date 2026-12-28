@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.modrinth.com/v3"
-USER_AGENT = "w0x7y/Better-Typing (https://github.com/w0x7y/Better-Typing)"
+USER_AGENT = "w0x7y/Just-Typing (https://github.com/w0x7y/Just-Typing)"
 ENVIRONMENT = "client_only"
 
 

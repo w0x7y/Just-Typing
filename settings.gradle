@@ -9,7 +9,7 @@ pluginManagement {
 	}
 }
 
-rootProject.name = 'better-typing'
+rootProject.name = 'just-typing'
 
 include 'core'
 

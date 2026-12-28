@@ -8,7 +8,7 @@ def javaVersion = project.java_version as int
 version = "${project.mod_version}+${project.name}"
 
 base {
-	archivesName = 'better-typing'
+	archivesName = 'just-typing'
 }
 
 repositories {
@@ -71,7 +71,7 @@ dependencies {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = 'bettertyping-test'
+		modId = 'justtyping-test'
 		enableGameTests = false
 		eula = true
 	}
@@ -127,7 +127,7 @@ jar {
 modrinth {
 	projectId = project.modrinth_id
 	versionNumber = project.version
-	versionName = "Better Typing ${project.mod_version} for Minecraft ${project.name}"
+	versionName = "Just Typing ${project.mod_version} for Minecraft ${project.name}"
 	versionType = project.release_type
 	gameVersions = project.modrinth_game_versions.split(',').collect { it.trim() }
 	loaders = ['fabric']

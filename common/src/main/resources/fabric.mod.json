@@ -1,27 +1,27 @@
 {
 	"schemaVersion": 1,
-	"id": "bettertyping",
+	"id": "justtyping",
 	"version": "${version}",
-	"name": "Better Typing",
+	"name": "Just Typing",
 	"description": "Spell check, autocomplete and undo/redo in every text field.",
 	"authors": [
 		"Idan Gilboa"
 	],
 	"license": "MIT",
-	"icon": "assets/bettertyping/icon.png",
+	"icon": "assets/justtyping/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"com.bettertyping.BetterTyping"
+			"com.justtyping.JustTyping"
 		],
 		"modmenu": [
-			"com.bettertyping.ModMenuIntegration"
+			"com.justtyping.ModMenuIntegration"
 		]
 	},
 	"mixins": [
-		"bettertyping.mixins.json",
-		"bettertyping.version.mixins.json",
-		"bettertyping.sign.mixins.json"
+		"justtyping.mixins.json",
+		"justtyping.version.mixins.json",
+		"justtyping.sign.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",

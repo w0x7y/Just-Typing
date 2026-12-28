@@ -1,6 +1,9 @@
 {
-  "id": "better-typing",
+  "id": "just-typing",
+  "title": "Just Typing",
   "license": "MIT",
   "icon": "assets/icon.png",
+  "source_url": "https://github.com/w0x7y/Just-Typing",
+  "issues_url": "https://github.com/w0x7y/Just-Typing/issues",
   "summary": "Spell check, autocomplete and Ctrl+Z for chat, signs, books and anvils. Suggestions look just like vanilla's command suggestions. Client-side Fabric mod."
 }

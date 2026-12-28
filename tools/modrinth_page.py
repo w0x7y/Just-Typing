@@ -17,7 +17,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.modrinth.com/v2"
-USER_AGENT = "w0x7y/Better-Typing (https://github.com/w0x7y/Better-Typing)"
+USER_AGENT = "w0x7y/Just-Typing (https://github.com/w0x7y/Just-Typing)"
 GALLERY_LINK = re.compile(r"\(gallery:([^)]+)\)")
 
 
@@ -52,10 +52,20 @@ def request(method: str, path: str, token: str, data: bytes | None = None, conte
         return json.loads(text) if text else None
 
 
-def apply(project: dict, gallery: list[dict], body: str, token: str, root: Path = ROOT) -> None:
+def apply(project: dict, gallery: list[dict], body: str, token: str, root: Path = ROOT, rename_from: str = "") -> None:
     if not token.strip():
         raise ValueError("Set MODRINTH_TOKEN with the PROJECT_WRITE scope")
     slug = urllib.parse.quote(project["id"])
+    if rename_from and rename_from != project["id"]:
+        try:
+            request("GET", f"/project/{slug}", token)
+        except urllib.error.HTTPError as err:
+            if err.code != 404:
+                raise
+            old_slug = urllib.parse.quote(rename_from)
+            rename_payload = json.dumps({"slug": project["id"]}).encode("utf-8")
+            request("PATCH", f"/project/{old_slug}", token, rename_payload, "application/json")
+            print(f"Renamed Modrinth slug {rename_from} -> {project['id']}")
     request("PATCH", f"/project/{slug}/icon?ext=png", token, (root / project["icon"]).read_bytes(), "image/png")
     print(f"Uploaded {project['icon']} as the project icon")
     live = request("GET", f"/project/{slug}", token)
@@ -84,9 +94,13 @@ def apply(project: dict, gallery: list[dict], body: str, token: str, root: Path 
             print(f"Removed \"{image['title']}\", which gallery.json no longer lists")
     urls = {image["title"]: image["url"] for image in request("GET", f"/project/{slug}", token)["gallery"]}
     body = GALLERY_LINK.sub(lambda match: f"({urls[match.group(1)]})", body)
-    payload = json.dumps({"description": project["summary"], "body": body, "license_id": project["license"]}).encode("utf-8")
+    meta = {"description": project["summary"], "body": body, "license_id": project["license"]}
+    for key in ("title", "source_url", "issues_url"):
+        if project.get(key):
+            meta[key] = project[key]
+    payload = json.dumps(meta).encode("utf-8")
     request("PATCH", f"/project/{slug}", token, payload, "application/json")
-    print(f"Updated the summary, description and license of {project['id']}")
+    print(f"Updated the metadata, summary, description and license of {project['id']}")
     # Only an approved project shows up for everyone; a draft must first be submitted for review on the website.
     print(f"Project status: {live['status']}" + (f" (requested: {live['requested_status']})" if live.get("requested_status") else ""))
 
@@ -94,11 +108,12 @@ def apply(project: dict, gallery: list[dict], body: str, token: str, root: Path 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="update the live Modrinth page")
+    parser.add_argument("--rename-from", default="", help="existing Modrinth slug to rename if the target slug does not exist yet")
     args = parser.parse_args()
     try:
         project, gallery, body = load()
         if args.apply:
-            apply(project, gallery, body, os.environ.get("MODRINTH_TOKEN", ""))
+            apply(project, gallery, body, os.environ.get("MODRINTH_TOKEN", ""), rename_from=args.rename_from.strip())
         else:
             print(json.dumps({"project": project, "gallery": gallery}, indent=2))
             print(body)

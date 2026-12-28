@@ -1,11 +1,11 @@
 """Draws the flags shown next to each language in the settings, as 16x11 pixel art, and the font that holds them.
 
 A language's flag is the country in its code (de_de: Germany, ar_sa: Saudi Arabia). The font
-bettertyping:flags gives each country a private-use character, U+E000 + 26 * first letter + second
+justtyping:flags gives each country a private-use character, U+E000 + 26 * first letter + second
 letter (de: U+E052), and the globe, for the game language, U+E2A4. Everything else falls through to
 the default font, so a whole label can use it. LanguagePacks.Language.flag works out the same characters.
 
-Writes common/src/main/resources/assets/bettertyping/textures/font/flag/<country>.png and font/flags.json.
+Writes common/src/main/resources/assets/justtyping/textures/font/flag/<country>.png and font/flags.json.
 """
 
 import json
@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "common/src/main/resources/assets/bettertyping"
+ASSETS = ROOT / "common/src/main/resources/assets/justtyping"
 SIZE = 16
 TOP = 1  # drawn at half size, the 11 rows sit level with the letters
 GLOBE = 0xE2A4
@@ -196,7 +196,7 @@ def main() -> None:
     providers = []
     for name in FLAGS:
         draw(name).save(images / f"{name}.png", optimize=True)
-        providers.append({"type": "bitmap", "file": f"bettertyping:font/flag/{name}.png", "height": 8, "ascent": 7, "chars": [character(name)]})
+        providers.append({"type": "bitmap", "file": f"justtyping:font/flag/{name}.png", "height": 8, "ascent": 7, "chars": [character(name)]})
     providers.append({"type": "reference", "id": "minecraft:default"})
     lines = ",\n\t\t".join(json.dumps(provider) for provider in providers)
     (ASSETS / "font").mkdir(exist_ok=True)

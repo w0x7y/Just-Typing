@@ -63,7 +63,7 @@ CurseForge only bans external download links on project pages. Its "Project Vari
 
 1. A "Languages" settings page lists the available languages and puts the game's language first. Minecraft reports codes like `de_de` or `pt_br` (`LanguageManager.getSelected()`). Map by prefix (`es_*` → Spanish), but keep `pt_pt` apart from `pt_br`.
 2. Download only when the player presses the button, never at startup. Run it off the main thread with short timeouts.
-3. Ask the Modrinth API for the language project's newest version that matches the mod's file format. Download from `cdn.modrinth.com`, write to a temporary file, check the SHA-512, then move it into `config/bettertyping/dictionaries/`. Never write to `mods/`.
+3. Ask the Modrinth API for the language project's newest version that matches the mod's file format. Download from `cdn.modrinth.com`, write to a temporary file, check the SHA-512, then move it into `config/justtyping/dictionaries/`. Never write to `mods/`.
 4. Also load language jars that a launcher installed in `mods/`, so modpacks and offline players don't need the button.
 5. The mod ships a small manifest naming each language's Modrinth project ID, plus an optional GitHub Release fallback URL with its hash.
 
@@ -204,5 +204,5 @@ So the first batch works as flat lists today. The second batch needs a compact w
 
 ## Open questions
 
-- Modrinth still returns 404 for Better Typing itself, so the mod's project may also still be waiting for approval.
+- Modrinth still returns 404 for Just Typing itself, so the mod's project may also still be waiting for approval.
 - Ukrainian needs its licence checked before it can be offered.

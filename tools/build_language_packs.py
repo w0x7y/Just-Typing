@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the downloadable language packs listed in tools/language_packs.json.
 
-Each pack is a small Fabric mod jar holding assets/bettertyping/dictionaries/<code>.txt: the words of
+Each pack is a small Fabric mod jar holding assets/justtyping/dictionaries/<code>.txt: the words of
 wordfreq's list for that language (most common first) that the LibreOffice dictionary accepts, up
 to max_words. French and Italian also list the elisions their dictionary allows (l', dell'), so
 "l'homme" counts as correct. Arabic keeps chat spellings without the hamza (انا for أنا) when the
@@ -13,7 +13,7 @@ LibreOffice dictionaries files at the pinned commit, e.g. from
 https://raw.githubusercontent.com/LibreOffice/dictionaries/<commit>/<path>, and the AGPL text from
 https://www.gnu.org/licenses/agpl-3.0.txt as licenses/agpl-3.0.txt. Every file is checked against its
 SHA-256 in the config. With --release, it also writes each built pack's line in the mod's language
-catalog (common/src/main/resources/assets/bettertyping/languages.txt): its size, SHA-512 and URL on
+catalog (common/src/main/resources/assets/justtyping/languages.txt): its size, SHA-512 and URL on
 that GitHub release, which the jars then have to be attached to.
 """
 import argparse
@@ -29,8 +29,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "tools/language_packs.json"
-CATALOG = ROOT / "common/src/main/resources/assets/bettertyping/languages.txt"
-REPOSITORY = "https://github.com/w0x7y/Better-Typing"
+CATALOG = ROOT / "common/src/main/resources/assets/justtyping/languages.txt"
+REPOSITORY = "https://github.com/w0x7y/Just-Typing"
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
 WORDFREQ_NOTICE = """\
@@ -193,10 +193,10 @@ def notice(code, language, config, count, elided, commit):
             f"The list ends with the elisions the dictionary allows: {', '.join(elided)}. A word of the list "
             f"with one of them in front counts as correct too.", f"{len(steps) + 1}. "))
     return f"""\
-Better Typing: {language['english']} word list ({code}), pack {config['pack_version']}
+Just Typing: {language['english']} word list ({code}), pack {config['pack_version']}
 {'=' * 60}
 
-assets/bettertyping/dictionaries/{code}.txt holds {language['english']} words for Better Typing's spell
+assets/justtyping/dictionaries/{code}.txt holds {language['english']} words for Just Typing's spell
 check and autocomplete, one per line, most common first.
 
 Licence: {wrap(language.get("license_note", "GNU General Public License version 3 only (GPL-3.0-only), in LICENSE."))}
@@ -248,19 +248,19 @@ def build(code, config, sources, out, commit):
 
     mod = {
         "schemaVersion": 1,
-        "id": f"bettertyping_{code}",
+        "id": f"justtyping_{code}",
         "version": config["pack_version"],
-        "name": f"Better Typing: {language['english']}",
-        "description": f"{language['english']} words for Better Typing's spell check and autocomplete.",
+        "name": f"Just Typing: {language['english']}",
+        "description": f"{language['english']} words for Just Typing's spell check and autocomplete.",
         "authors": ["Idan Gilboa"],
         "contact": {"sources": REPOSITORY},
         "license": language.get("license", "GPL-3.0-only").split(" AND "),
         "environment": "client",
-        "depends": {"bettertyping": ">=0.2.0"},
+        "depends": {"justtyping": ">=0.4.0"},
     }
     entries = {
         "fabric.mod.json": json.dumps(mod, indent=2, ensure_ascii=False) + "\n",
-        f"assets/bettertyping/dictionaries/{code}.txt": text,
+        f"assets/justtyping/dictionaries/{code}.txt": text,
         "LICENSE": (sources / language.get("license_text", config["gpl_text"])).read_bytes(),
         "NOTICE.txt": notice(code, language, config, len(kept), elided, commit),
     }
@@ -268,7 +268,7 @@ def build(code, config, sources, out, commit):
         entries["LICENSE-GPL-3.0"] = (sources / config["gpl_text"]).read_bytes()
     for name in language["upstream"]:
         entries[f"upstream/{Path(name).name}"] = (sources / name).read_bytes()
-    jar = out / f"bettertyping-{code}-{config['pack_version']}.jar"
+    jar = out / f"justtyping-{code}-{config['pack_version']}.jar"
     write_jar(jar, {name: data.encode("utf-8") if isinstance(data, str) else data for name, data in entries.items()})
     data = jar.read_bytes()
     return code, language["name"], jar.name, len(data), hashlib.sha512(data).hexdigest(), len(kept)
