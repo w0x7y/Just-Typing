@@ -7,13 +7,17 @@ import java.util.function.Supplier;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
-/** Signatures of the real class in Just Config 0.4.0. Only for the compiler, so nothing here runs. */
+/** Signatures of the real class in Just Config 0.5.0. Only for the compiler, so nothing here runs. */
 public final class Page {
 	public Page onOff(Supplier<Boolean> get, Consumer<Boolean> set) {
 		throw new AssertionError();
 	}
 
 	public Page category(String key) {
+		throw new AssertionError();
+	}
+
+	public Page preview(JustConfig.Content preview) {
 		throw new AssertionError();
 	}
 

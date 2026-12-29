@@ -74,8 +74,13 @@ public final class ScreenHooks {
 			return;
 		}
 		TypingSession.Overlay overlay = session.overlay(fields.all(), fields.focused(), System.currentTimeMillis());
+		draw(canvas, overlay, screen.width, screen.height);
+	}
+
+	/** Draws what the typing session found, on a screen of that size. */
+	static void draw(Canvas canvas, TypingSession.Overlay overlay, int width, int height) {
 		Font font = Minecraft.getInstance().font;
-		OverlayLayout.Metrics metrics = new OverlayLayout.Metrics(screen.width, screen.height, font.lineHeight, font::width, ScreenHooks::label);
+		OverlayLayout.Metrics metrics = new OverlayLayout.Metrics(width, height, font.lineHeight, font::width, ScreenHooks::label);
 		OverlayLayout.Drawing drawing = OverlayLayout.layout(overlay, metrics);
 
 		for (OverlayLayout.Squiggle squiggle : drawing.squiggles()) {

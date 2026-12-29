@@ -71,7 +71,7 @@ dependencies {
 // so a build needs no Just Config. The real mod brings its own when it's installed.
 sourceSets {
 	justConfigApi {
-		java.srcDirs = [rootProject.file('common/src/justConfigApi/java')]
+		java.srcDirs = [rootProject.file('common/src/justConfigApi/java')] + project.variants.split(',').collect { rootProject.file("variants/${it.trim()}/src/justConfigApi/java") }
 		compileClasspath += configurations.compileClasspath
 	}
 	main.compileClasspath += justConfigApi.output

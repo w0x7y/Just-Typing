@@ -16,7 +16,7 @@ public final class VersionBridge {
 		ScreenEvents.afterRender(screen).register((s, graphics, mouseX, mouseY, delta) -> ScreenHooks.render(s, canvas(graphics)));
 	}
 
-	private static Canvas canvas(GuiGraphics graphics) {
+	public static Canvas canvas(GuiGraphics graphics) {
 		return new Canvas() {
 			@Override
 			public void fill(int x1, int y1, int x2, int y2, int color) {

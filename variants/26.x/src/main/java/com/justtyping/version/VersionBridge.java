@@ -18,7 +18,7 @@ public final class VersionBridge {
 		ScreenKeyboardEvents.allowCharType(screen).register((s, event) -> !ScreenHooks.onChar(s, event.codepoint()));
 	}
 
-	private static Canvas canvas(GuiGraphicsExtractor graphics) {
+	public static Canvas canvas(GuiGraphicsExtractor graphics) {
 		return new Canvas() {
 			@Override
 			public void fill(int x1, int y1, int x2, int y2, int color) {
