@@ -5,8 +5,6 @@ import com.justtyping.mixin.BookEditScreenAccessor;
 import com.justtyping.mixin.BookSignScreenAccessor;
 import com.justtyping.mixin.ChatScreenAccessor;
 import com.justtyping.core.TypingField;
-import com.justtyping.mixin.SignEditScreenAccessor;
-import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
@@ -31,18 +29,12 @@ public record ScreenFields(List<TypingField> all, TypingField focused) {
 	/** Null when the screen has no field to help with. */
 	public static ScreenFields find(Screen screen) {
 		if (screen instanceof AbstractSignEditScreen sign) {
-			// Sign screens send every key to the current line, whatever widget has focus.
-			int count = ((SignEditScreenAccessor) sign).justtyping$messages().length;
-			List<TypingField> lines = new ArrayList<>(count);
-			for (int i = 0; i < count; i++) {
-				lines.add(new SignLineField(sign, i, true));
-			}
-			return new ScreenFields(lines, lines.get(((SignEditScreenAccessor) sign).justtyping$line()));
+			return SignFields.find(sign);
 		}
 		if (screen instanceof BookEditScreen book) {
 			BookEditScreenAccessor fields = (BookEditScreenAccessor) book;
 			MultiLineEditBox page = fields.justtyping$page();
-			if (page == null || !page.isFocused() || !page.visible) {
+			if (page == null || !page.isFocused() || !page.isActive()) {
 				return null;
 			}
 			TypingField field = new BookPageField(page, fields.justtyping$currentPage(), true);

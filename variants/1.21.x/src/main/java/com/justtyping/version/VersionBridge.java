@@ -7,7 +7,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 
-/** Minecraft 1.21.11: GuiGraphics rendering. Typed characters come from {@code KeyboardHandlerMixin}. */
+/** Minecraft 1.21.10 and 1.21.11: GuiGraphics rendering. Typed characters come from {@code KeyboardHandlerMixin}. */
 public final class VersionBridge {
 	private VersionBridge() {
 	}

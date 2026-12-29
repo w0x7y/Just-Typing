@@ -1,4 +1,4 @@
-package com.justtyping.mixin;
+package com.justtyping.version.signmixin;
 
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;

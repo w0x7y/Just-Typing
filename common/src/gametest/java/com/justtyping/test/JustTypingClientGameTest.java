@@ -11,7 +11,6 @@ import com.justtyping.mixin.AnvilScreenAccessor;
 import com.justtyping.mixin.BookEditScreenAccessor;
 import com.justtyping.mixin.ChatScreenAccessor;
 import com.justtyping.mixin.MultiLineEditBoxAccessor;
-import com.justtyping.mixin.SignEditScreenAccessor;
 import com.justtyping.version.Screens;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.isxander.yacl3.api.ListOption;
@@ -20,6 +19,7 @@ import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.gui.YACLScreen;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.lang.reflect.Constructor;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,6 +41,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 import net.minecraft.client.gui.screens.inventory.BookSignScreen;
+import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -92,7 +93,12 @@ public class JustTypingClientGameTest implements FabricClientGameTest {
 		expect("teh world the ", chatText(context), "Ctrl+Shift+Z redoes too");
 
 		// Resizing the window rebuilds the chat box.
-		context.runOnClient(client -> Screens.current(client).resize(Screens.current(client).width, Screens.current(client).height));
+		int width = context.computeOnClient(client -> client.getWindow().getScreenWidth());
+		int height = context.computeOnClient(client -> client.getWindow().getScreenHeight());
+		context.getInput().resizeWindow(width - 40, height);
+		context.waitTick();
+		context.getInput().resizeWindow(width, height);
+		context.waitTick();
 		ctrl(context, "z");
 		expect("teh wrold the ", chatText(context), "Undo history survives a resize");
 
@@ -147,6 +153,8 @@ public class JustTypingClientGameTest implements FabricClientGameTest {
 		ctrl(context, "z");
 		expect("hel", signLine(context, 1), "Undo on a sign line");
 		context.takeScreenshot("justtyping-09-sign-after-undo");
+		context.runOnClient(client -> focusedField(client).apply(TextState.of("wide ".repeat(20), 0)));
+		expect("hel", signLine(context, 1), "A sign line refuses text that's too wide, like typing does");
 
 		close(context);
 	}
@@ -200,8 +208,12 @@ public class JustTypingClientGameTest implements FabricClientGameTest {
 		context.waitTicks(10);
 		context.getInput().pressKey(options -> options.keyUse);
 		context.waitForScreen(AnvilScreen.class);
-		// The name box only takes text with an item to rename, and there's none.
-		context.runOnClient(client -> ((AnvilScreenAccessor) Screens.current(client)).justtyping$name().setEditable(true));
+		// The name box only takes text, and from 26.4 only gets focus, with an item to rename, and there's none.
+		context.runOnClient(client -> {
+			Screen screen = Screens.current(client);
+			((AnvilScreenAccessor) screen).justtyping$name().setEditable(true);
+			screen.setFocused(((AnvilScreenAccessor) screen).justtyping$name());
+		});
 		assistedBox(context, "the anvil's name box");
 		close(context);
 	}
@@ -356,18 +368,28 @@ public class JustTypingClientGameTest implements FabricClientGameTest {
 	}
 
 	private static void shortcut(ClientGameTestContext context, String key, boolean shift) {
-		int modifiers = modifierBit(KeyEvent::hasControlDownWithQuirk) | (shift ? modifierBit(KeyEvent::hasShiftDown) : 0);
+		int modifiers = InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER | (shift ? modifierBit(KeyEvent::hasShiftDown) : 0);
 		int code = InputConstants.getKey("key.keyboard." + key).getValue();
-		KeyEvent event = new KeyEvent(code, key.charAt(0), modifiers);
+		KeyEvent event = keyEvent(code, key.charAt(0), modifiers);
 		boolean handled = context.computeOnClient(client -> ScreenHooks.onKey(Screens.current(client), event));
 		check(handled, "The mod handled " + (shift ? "Ctrl+Shift+" : "Ctrl+") + key);
 		context.waitTicks(2);
 	}
 
+	/** From 26.4 a key event also says whether the key is held down. */
+	private static KeyEvent keyEvent(int key, int scancode, int modifiers) {
+		try {
+			Constructor<?> constructor = KeyEvent.class.getConstructors()[0];
+			return (KeyEvent) constructor.newInstance(Arrays.copyOf(new Object[] {key, scancode, modifiers, false}, constructor.getParameterCount()));
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError(e);
+		}
+	}
+
 	/** The modifier flag for a key, found by asking KeyEvent (GLFW and SDL use different bits). */
 	private static int modifierBit(Predicate<KeyEvent> test) {
 		for (int bit = 0; bit < 16; bit++) {
-			if (test.test(new KeyEvent(0, 0, 1 << bit))) {
+			if (test.test(keyEvent(0, 0, 1 << bit))) {
 				return 1 << bit;
 			}
 		}
@@ -383,7 +405,7 @@ public class JustTypingClientGameTest implements FabricClientGameTest {
 	}
 
 	private static String signLine(ClientGameTestContext context, int line) {
-		return context.computeOnClient(client -> ((SignEditScreenAccessor) Screens.current(client)).justtyping$messages()[line]);
+		return context.computeOnClient(client -> ScreenFields.find(Screens.current(client)).all().get(line).state().text());
 	}
 
 	private static net.minecraft.client.gui.components.MultiLineEditBox bookPage(net.minecraft.client.gui.screens.Screen screen) {

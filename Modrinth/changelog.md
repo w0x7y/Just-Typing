@@ -1,4 +1,3 @@
-- Works with Just Config, a new optional mod with one menu for all the Just mods. Every setting is in it, including languages, shortcuts and your personal dictionary
-- A sample chat line above those settings shows what they do as you change them
-- A click on the mod's name in that menu turns spell check, autocomplete and undo off or on together
-- Without Just Config nothing changes, and your settings carry over
+- Minecraft 26.4 and 26.4.1, which need Fabric Loader 0.20 or newer
+- Minecraft 1.21.10
+- Ready for Just Config, an optional mod with one menu for all the Just mods that isn't out yet. Nothing changes until you install it, and your settings carry over

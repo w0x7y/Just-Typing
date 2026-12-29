@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Fabric's screen API for 1.21.11 has no typed-character event, so Space is caught here. */
+/** Fabric's screen API for 1.21.x has no typed-character event, so Space is caught here. */
 @Mixin(KeyboardHandler.class)
 abstract class KeyboardHandlerMixin {
 	@Shadow

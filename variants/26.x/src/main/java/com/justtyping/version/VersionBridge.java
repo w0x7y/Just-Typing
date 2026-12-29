@@ -2,7 +2,6 @@ package com.justtyping.version;
 
 import com.justtyping.Canvas;
 import com.justtyping.ScreenHooks;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,7 +13,7 @@ public final class VersionBridge {
 	}
 
 	public static void registerScreen(Screen screen) {
-		ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> ScreenHooks.render(s, canvas(graphics)));
+		AfterExtract.register(screen);
 		ScreenKeyboardEvents.allowCharType(screen).register((s, event) -> !ScreenHooks.onChar(s, event.codepoint()));
 	}
 

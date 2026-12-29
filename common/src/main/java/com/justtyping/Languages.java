@@ -5,6 +5,7 @@ import com.justtyping.core.LanguageDictionary;
 import com.justtyping.core.LanguagePacks;
 import com.justtyping.core.StandardHttp;
 import com.justtyping.version.Screens;
+import com.mojang.serialization.JavaOps;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Path;
@@ -19,7 +20,6 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
 
 /**
  * Connects the {@link DictionarySelection} to the game: the settings, the game's language, the spell
@@ -31,7 +31,8 @@ final class Languages {
 	// A download gets this long to finish, however slowly the bytes arrive.
 	private static final Duration DOWNLOAD_DEADLINE = Duration.ofMinutes(2);
 	// Flags as private-use characters, with the default font for everything else; see tools/make_flags.py.
-	private static final FontDescription FLAGS = new FontDescription.Resource(Identifier.fromNamespaceAndPath(JustTyping.MOD_ID, "flags"));
+	// Read from its name, because the class for names is called something else in 1.21.10.
+	private static final FontDescription FLAGS = FontDescription.CODEC.parse(JavaOps.INSTANCE, JustTyping.MOD_ID + ":flags").getOrThrow();
 	private static final int GLOBE = 0xE2A4;
 
 	private static LanguagePacks packs;

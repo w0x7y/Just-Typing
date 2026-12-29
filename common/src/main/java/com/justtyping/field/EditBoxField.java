@@ -17,9 +17,12 @@ record EditBoxField(EditBox box, Object key, boolean assist) implements TypingFi
 		return new TextState(box.getValue(), box.getCursorPosition(), ((EditBoxAccessor) box).justtyping$highlightPos());
 	}
 
+	/** Replaces the text as typing over it would, so a box that refuses text too wide for it, like a sign's, still does. */
 	@Override
 	public void apply(TextState state) {
-		box.setValue(state.text());
+		box.moveCursorToStart(false);
+		box.moveCursorToEnd(true);
+		box.insertText(state.text());
 		box.moveCursorTo(state.anchor(), false);
 		box.moveCursorTo(state.cursor(), true);
 	}

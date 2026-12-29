@@ -11,7 +11,6 @@
 		"MultiLineEditBoxAccessor",
 		"MultilineTextFieldAccessor",
 		"ScreenSessionMixin",
-		"SignEditScreenAccessor",
 		"TextAreaWidgetInvoker"
 	],
 	"injectors": {

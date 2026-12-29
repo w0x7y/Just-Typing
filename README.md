@@ -4,7 +4,7 @@ spell check, autocomplete and ctrl+z for minecraft
 
 <img width="440" alt="spelling suggestions in chat" src="assets/spelling.png" />
 
-a client-side fabric mod for **1.21.11, 26.1, 26.2 and 26.3**. it works in chat, anvil renaming, signs and books, and draws its suggestions the way vanilla draws command suggestions. it needs fabric api and [yetanotherconfiglib](https://modrinth.com/mod/yacl)
+a client-side fabric mod for **1.21.10, 1.21.11 and 26.1 to 26.4.1**. it works in chat, anvil renaming, signs and books, and draws its suggestions the way vanilla draws command suggestions. it needs fabric api and [yetanotherconfiglib](https://modrinth.com/mod/yacl)
 
 **spell check**
 
@@ -57,7 +57,7 @@ open them with `/justtyping`, or the config button in mod menu
 - tick the languages you write in, each shown with its flag
 - see and remove the words in your personal dictionary
 
-with just config installed, an optional mod, right shift opens one menu for all the just mods. everything above is in it too, and a click on the mod's name there turns all of it off or on
+the mod is also ready for just config, an optional mod with one menu for all the just mods, which isn't out yet. with it installed, right shift opens that menu, everything above is in it too, and a click on the mod's name there turns all of it off or on
 
 they're saved to `config/justtyping/settings.properties` and `config/justtyping/personal_dictionary.txt`
 
@@ -67,7 +67,7 @@ they're saved to `config/justtyping/settings.properties` and `config/justtyping/
 
 **[building](./versions)**
 
-gradle runs on java 25, the 1.21.11 jar targets java 21
+gradle runs on java 25, the 1.21.10 and 1.21.11 jars target java 21
 
 ```sh
 ./gradlew build                     # every version, jars in versions/<mc>/build/libs/
@@ -76,7 +76,7 @@ gradle runs on java 25, the 1.21.11 jar targets java 21
 ./gradlew :26.3:runClientGameTest   # opens the game, types through chat, a sign, a book and its title and an anvil, then the settings and languages
 ```
 
-the in-game test checks the text after every step (38 checks, plus that every shortcut key is a real minecraft key) and saves screenshots to `run/<mc>/screenshots/`. the images above come from there
+the in-game test checks the text after every step (39 checks, plus that every shortcut key is a real minecraft key) and saves screenshots to `run/<mc>/screenshots/`. the images above come from there
 
 <details>
 <summary>how it's laid out</summary>
@@ -89,7 +89,7 @@ the in-game test checks the text after every step (38 checks, plus that every sh
 | `common/` | minecraft code every version shares: screen hooks, drawing, item and mob names, the settings screen, switching languages. `field/` adapts each kind of text field (text box, sign line, book page) |
 | `common/src/justConfigApi/` | signatures of the two just config classes the mod calls, without their code. the build compiles against them and leaves them out of the jar |
 | `common/src/gametest/` | the in-game test |
-| `variants/` | code for groups of versions that share an api: how screens draw, which key codes there are, small 26.2 changes |
+| `variants/` | code for groups of versions that share an api: how screens draw, which key codes there are, how signs take text |
 | `versions/<mc>/` | one gradle project per version. its `gradle.properties` picks minecraft, fabric api, yacl, mod menu and which variants to use |
 | `tools/` | builds the word lists and language packs, draws the flags, and updates the modrinth page and versions |
 

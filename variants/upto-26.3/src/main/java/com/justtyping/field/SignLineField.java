@@ -2,7 +2,7 @@ package com.justtyping.field;
 
 import com.justtyping.core.TextState;
 import com.justtyping.core.TypingField;
-import com.justtyping.mixin.SignEditScreenAccessor;
+import com.justtyping.version.signmixin.SignEditScreenAccessor;
 import com.justtyping.version.signmixin.SignScaleInvoker;
 import java.util.List;
 import net.minecraft.client.Minecraft;

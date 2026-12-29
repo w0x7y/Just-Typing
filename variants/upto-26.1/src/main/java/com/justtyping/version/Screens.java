@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.ToastManager;
 import net.minecraft.client.gui.screens.Screen;
 
-/** 1.21.11 and 26.1 keep the open screen and the toasts in Minecraft. */
+/** 1.21.x and 26.1 keep the open screen and the toasts in Minecraft. */
 public final class Screens {
 	private Screens() {
 	}

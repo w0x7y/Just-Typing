@@ -2,7 +2,7 @@ package com.justtyping.version;
 
 import net.minecraft.client.input.KeyEvent;
 
-/** Minecraft 1.21.11 to 26.2: GLFW key codes. */
+/** Minecraft 1.21.10 to 26.2: GLFW key codes. */
 public final class KeyCodes {
 	private KeyCodes() {
 	}

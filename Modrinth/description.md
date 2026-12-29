@@ -6,9 +6,9 @@ draws command suggestions.
 
 ![Spelling suggestions in chat](gallery:Spelling suggestions)
 
-Builds are available for Minecraft 1.21.11, 26.1, 26.2 and 26.3. Use the jar for your game version,
+Builds are available for Minecraft 1.21.10, 1.21.11 and 26.1 to 26.4.1. Use the jar for your game version,
 with Fabric Loader 0.19.5 or newer, Fabric API and [YetAnotherConfigLib](https://modrinth.com/mod/yacl).
-1.21.11 needs Java 21, 26.x needs Java 25.
+26.4 and 26.4.1 need Fabric Loader 0.20 or newer. 1.21.x needs Java 21, 26.x needs Java 25.
 
 ## Spell check
 
@@ -72,9 +72,6 @@ Open them with `/justtyping`, or the config button in Mod Menu.
 - Change the three shortcuts: tick Ctrl, Shift and Alt and pick a key.
 - Tick the languages you write in, each shown with its flag.
 - See and remove the words in your personal dictionary.
-
-With the optional Just Config mod, all of this is also in one menu with the other Just mods. Press Right Shift
-to open it. A click on the mod's name there turns it off or on.
 
 ## Coming later
 

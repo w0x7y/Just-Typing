@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.resources.language.I18n;
 
@@ -53,7 +54,9 @@ public final class ScreenHooks {
 	}
 
 	static KeyCombo combo(KeyEvent event) {
-		return new KeyCombo(keyName(event), event.hasControlDownWithQuirk(), event.hasShiftDown(), event.hasAltDown());
+		// Ctrl, or Cmd on a Mac. Newer versions than 1.21.10 also have a method for it.
+		boolean ctrl = (event.modifiers() & InputQuirks.EDIT_SHORTCUT_KEY_MODIFIER) != 0;
+		return new KeyCombo(keyName(event), ctrl, event.hasShiftDown(), event.hasAltDown());
 	}
 
 	/** Returns true when the character was used and must not be typed. */
