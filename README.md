@@ -57,7 +57,7 @@ open them with `/justtyping`, or the config button in mod menu
 - tick the languages you write in, each shown with its flag
 - see and remove the words in your personal dictionary
 
-the mod is also ready for just config, an optional mod with one menu for all the just mods, which isn't out yet. with it installed, right shift opens that menu, everything above is in it too, and a click on the mod's name there turns all of it off or on
+the mod is also ready for just config, an optional mod with one menu for all the just mods, which isn't out yet. with it installed, right shift opens that menu and everything above is in it too
 
 they're saved to `config/justtyping/settings.properties` and `config/justtyping/personal_dictionary.txt`
 
